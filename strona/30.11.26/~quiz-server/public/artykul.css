@@ -1,0 +1,97 @@
+/* Change Log: działa także wtedy, gdy article nie są owinięte w .lista-zmian */
+
+#srodkowy3 {
+    display: block !important;
+    width: 100% !important;
+    height: 410px !important;
+    max-height: 410px !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    padding: 14px !important;
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    scrollbar-width: auto;
+    scrollbar-color: var(--akcent) var(--tlo-pole);
+}
+
+#srodkowy3 > h4 {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: block;
+    box-sizing: border-box;
+
+    width: calc(100% + 28px);
+    height: 48px;
+
+    margin: -14px 0 14px -14px;
+    padding: 13px 0 10px;
+
+    text-align: center;
+    font-size: 22px;
+
+    /*
+     * Nieprzezroczyste tło zakrywa artykuły,
+     * gdy przewijają się pod nagłówkiem.
+     * Kolory pochodzą ze zmiennych motywu (motyw.css),
+     * więc działają w jasnym, ciemnym i femboy.
+     */
+    background: var(--karta) !important;
+    color: var(--tekst);
+
+    border-bottom: 1px solid var(--obramowanie);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+
+    isolation: isolate;
+}
+
+#srodkowy3 .lista-zmian {
+    display: contents !important;
+}
+
+#srodkowy3 .zmiana {
+    display: block !important;
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 115px;
+
+    margin: 0 0 12px;
+    padding: 13px;
+    box-sizing: border-box;
+
+    border: 1px solid var(--obramowanie, #9b5de5);
+    border-radius: 12px;
+}
+
+#srodkowy3 .zmiana h5 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+#srodkowy3 .zmiana p {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#srodkowy3::-webkit-scrollbar {
+    width: 12px;
+}
+
+#srodkowy3::-webkit-scrollbar-track {
+    background: var(--tlo-pole);
+    border-radius: 8px;
+}
+
+#srodkowy3::-webkit-scrollbar-thumb {
+    background: var(--akcent);
+    border: 2px solid var(--tlo-pole);
+    border-radius: 8px;
+}
+
+#srodkowy3::-webkit-scrollbar-thumb:hover {
+    background: var(--akcent-hover);
+}
