@@ -1,0 +1,733 @@
+/* motyw.css – zmienne kolorów jasnego i ciemnego motywu + przycisk przełączania */
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap");
+
+:root {
+    --tlo-strony:          #F4F9FC;
+    --tlo-glowne:          #EAF6FF;
+    --karta:               #FFFFFF;
+    --tlo-pole:            #F4F9FC;
+    --tlo-hover:           #DCEEFB;
+    --tlo-wybrana:         #D2E9FF;
+    --obramowanie:         #e1e8f0;
+    --obramowanie-hover:   #9CCBEF;
+    --tekst:               #172033;
+    --akcent:              #3B9BE8;
+    --akcent-hover:        #2A86D0;
+    --link:                #2A86D0;
+    --wylaczony:           #B8C7D6;
+    --poprawna-tlo:        #D9F7E3;
+    --poprawna:            #3DBE6C;
+    --zla-tlo:             #FDE0E0;
+    --zla:                 #E55353;
+    --zloto:               #FFF4CC;
+    --srebro:              #EEF1F5;
+    --braz:                #FBE6D4;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --tlo-strony:          #1B1826;
+    --tlo-glowne:          #231F33;
+    --karta:               #2D2840;
+    --tlo-pole:            #26213A;
+    --tlo-hover:           #3A3358;
+    --tlo-wybrana:         #433A6B;
+    --obramowanie:         #3D3757;
+    --obramowanie-hover:   #6B5CA5;
+    --tekst:               #ECE9F7;
+    --akcent:              #8B6CF0;
+    --akcent-hover:        #A78BFA;
+    --link:                #B9A3FF;
+    --wylaczony:           #4A4566;
+    --poprawna-tlo:        #1F3D2D;
+    --poprawna:            #4ADE80;
+    --zla-tlo:             #4A2430;
+    --zla:                 #F87171;
+    --zloto:               #4D4320;
+    --srebro:              #3B3950;
+    --braz:                #4D3326;
+}
+
+
+/* ==========================================================
+   Dodatkowe motywy (wybierane z menu pod przyciskiem 🎨)
+   Każdy ma ten sam zestaw zmiennych co jasny i ciemny.
+   ========================================================== */
+
+/* Ocean: głęboki granat i turkus (ciemny) */
+[data-theme="ocean"] {
+    color-scheme: dark;
+    --tlo-strony:          #07202B;
+    --tlo-glowne:          #0B2C3A;
+    --karta:               #123A4B;
+    --tlo-pole:            #0F3242;
+    --tlo-hover:           #1A4A5E;
+    --tlo-wybrana:         #1F5D75;
+    --obramowanie:         #1F5A70;
+    --obramowanie-hover:   #3C8FAF;
+    --tekst:               #E6F7FB;
+    --akcent:              #0A8FAE;
+    --akcent-hover:        #2FB6D6;
+    --link:                #6FD6EE;
+    --wylaczony:           #2C5565;
+    --poprawna-tlo:        #0F3B33;
+    --poprawna:            #34D399;
+    --zla-tlo:             #4A2230;
+    --zla:                 #FB7185;
+    --zloto:               #4A4318;
+    --srebro:              #2D4A58;
+    --braz:                #4A3326;
+}
+
+/* Zachód słońca: ciepłe fiolety i pomarańcz (ciemny) */
+[data-theme="sunset"] {
+    color-scheme: dark;
+    --tlo-strony:          #1F1020;
+    --tlo-glowne:          #2A1428;
+    --karta:               #3A1B33;
+    --tlo-pole:            #321730;
+    --tlo-hover:           #4A2440;
+    --tlo-wybrana:         #5C2B4C;
+    --obramowanie:         #5A2D4B;
+    --obramowanie-hover:   #9B4D78;
+    --tekst:               #FFEDE4;
+    --akcent:              #E8590C;
+    --akcent-hover:        #FF7A2E;
+    --link:                #FFB07A;
+    --wylaczony:           #6B4058;
+    --poprawna-tlo:        #1F3D2D;
+    --poprawna:            #6EE7B7;
+    --zla-tlo:             #4A1F2A;
+    --zla:                 #FF8A8A;
+    --zloto:               #55401A;
+    --srebro:              #4A3550;
+    --braz:                #55301F;
+}
+
+/* Neon: cyberpunkowa czerń z różem i fioletem (ciemny) */
+[data-theme="neon"] {
+    color-scheme: dark;
+    --tlo-strony:          #0A0A14;
+    --tlo-glowne:          #10101F;
+    --karta:               #171730;
+    --tlo-pole:            #12122A;
+    --tlo-hover:           #22224A;
+    --tlo-wybrana:         #2B2B5E;
+    --obramowanie:         #2E2E66;
+    --obramowanie-hover:   #5B5BD6;
+    --tekst:               #EAF0FF;
+    --akcent:              #D4137B;
+    --akcent-hover:        #FF2E9F;
+    --link:                #FF7AC6;
+    --wylaczony:           #3A3A6A;
+    --poprawna-tlo:        #0E3A2E;
+    --poprawna:            #2DFFB0;
+    --zla-tlo:             #45122E;
+    --zla:                 #FF5C8A;
+    --zloto:               #4A4214;
+    --srebro:              #2E2E58;
+    --braz:                #4A2A3A;
+}
+
+/* AMOLED: czysta czerń (oszczędza baterię w telefonie) */
+[data-theme="amoled"] {
+    color-scheme: dark;
+    --tlo-strony:          #000000;
+    --tlo-glowne:          #07070A;
+    --karta:               #121214;
+    --tlo-pole:            #0D0D10;
+    --tlo-hover:           #1D1D22;
+    --tlo-wybrana:         #26262E;
+    --obramowanie:         #26262C;
+    --obramowanie-hover:   #52525C;
+    --tekst:               #F2F2F5;
+    --akcent:              #3B7BEA;
+    --akcent-hover:        #5C95F5;
+    --link:                #7FB0FF;
+    --wylaczony:           #34343C;
+    --poprawna-tlo:        #0F2E1F;
+    --poprawna:            #4ADE80;
+    --zla-tlo:             #3A1620;
+    --zla:                 #F87171;
+    --zloto:               #3A3212;
+    --srebro:              #2A2A32;
+    --braz:                #3A261C;
+}
+
+/* Retro: zielony terminal (ciemny) */
+[data-theme="retro"] {
+    color-scheme: dark;
+    --tlo-strony:          #050B05;
+    --tlo-glowne:          #081208;
+    --karta:               #0D1B0D;
+    --tlo-pole:            #0A160A;
+    --tlo-hover:           #143014;
+    --tlo-wybrana:         #1C4A1C;
+    --obramowanie:         #1F4D1F;
+    --obramowanie-hover:   #3FAE3F;
+    --tekst:               #B9F7B9;
+    --akcent:              #178A31;
+    --akcent-hover:        #2FC24E;
+    --link:                #6DE88A;
+    --wylaczony:           #24401F;
+    --poprawna-tlo:        #12401A;
+    --poprawna:            #5CFF7E;
+    --zla-tlo:             #401414;
+    --zla:                 #FF6B6B;
+    --zloto:               #3F3A12;
+    --srebro:              #1F3A1F;
+    --braz:                #3A2A14;
+}
+
+/* Las: spokojne zielenie (jasny) */
+[data-theme="las"] {
+    color-scheme: light;
+    --tlo-strony:          #F1F7F1;
+    --tlo-glowne:          #E4F0E4;
+    --karta:               #FFFFFF;
+    --tlo-pole:            #F1F7F1;
+    --tlo-hover:           #D8EBD8;
+    --tlo-wybrana:         #CBE5CB;
+    --obramowanie:         #D2E3D2;
+    --obramowanie-hover:   #7FB27F;
+    --tekst:               #14281A;
+    --akcent:              #2F8F4E;
+    --akcent-hover:        #247A40;
+    --link:                #1F7A3D;
+    --wylaczony:           #B7CDB9;
+    --poprawna-tlo:        #D9F7E3;
+    --poprawna:            #1F9D55;
+    --zla-tlo:             #FDE0E0;
+    --zla:                 #D64545;
+    --zloto:               #FFF4CC;
+    --srebro:              #EAF0EA;
+    --braz:                #F5E4D2;
+}
+
+/* Sakura: delikatny, jasny róż (bez słodkich dodatków femboy) */
+[data-theme="sakura"] {
+    color-scheme: light;
+    --tlo-strony:          #FFF5F7;
+    --tlo-glowne:          #FFEAF0;
+    --karta:               #FFFFFF;
+    --tlo-pole:            #FFF5F7;
+    --tlo-hover:           #FFE0E8;
+    --tlo-wybrana:         #FFD3DF;
+    --obramowanie:         #F6D3DC;
+    --obramowanie-hover:   #E899AF;
+    --tekst:               #3B2230;
+    --akcent:              #D94F76;
+    --akcent-hover:        #C23F66;
+    --link:                #B8355C;
+    --wylaczony:           #E8C9D2;
+    --poprawna-tlo:        #DDF6E8;
+    --poprawna:            #2FA866;
+    --zla-tlo:             #FFDDE0;
+    --zla:                 #DB3F55;
+    --zloto:               #FFF2C7;
+    --srebro:              #F0EAF2;
+    --braz:                #FBE3D6;
+}
+
+/* Kawa: ciepłe beże i brązy (jasny) */
+[data-theme="kawa"] {
+    color-scheme: light;
+    --tlo-strony:          #F7F1EA;
+    --tlo-glowne:          #EFE5D9;
+    --karta:               #FFFDF9;
+    --tlo-pole:            #F7F1EA;
+    --tlo-hover:           #EADCCB;
+    --tlo-wybrana:         #E0CDB5;
+    --obramowanie:         #E2D3C0;
+    --obramowanie-hover:   #B8956B;
+    --tekst:               #2E2118;
+    --akcent:              #A0522D;
+    --akcent-hover:        #86421F;
+    --link:                #8B4720;
+    --wylaczony:           #CDBBA5;
+    --poprawna-tlo:        #E1F2DC;
+    --poprawna:            #3E9A4B;
+    --zla-tlo:             #F9DEDA;
+    --zla:                 #C8473B;
+    --zloto:               #FBEFC4;
+    --srebro:              #EDE6DC;
+    --braz:                #F2DCC6;
+}
+
+
+.przycisk-motywu {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    background: var(--karta);
+    border: 2px solid var(--obramowanie);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.przycisk-motywu:hover {
+    transform: scale(1.1);
+}
+
+
+/* ---------- Menu wyboru motywu ---------- */
+
+.menu-motywow {
+    position: fixed;
+    top: 68px;
+    right: 15px;
+    z-index: 1001;
+    width: 240px;
+    max-height: calc(100vh - 90px);
+    padding: 8px;
+    overflow-y: auto;
+    color: var(--tekst);
+    background: var(--karta);
+    border: 2px solid var(--obramowanie);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.menu-motywow-tytul {
+    margin: 6px 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.motyw-opcja {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--tekst);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.motyw-opcja:hover {
+    background: var(--tlo-hover);
+}
+
+.motyw-opcja.wybrany {
+    background: var(--tlo-wybrana);
+    font-weight: 700;
+}
+
+.motyw-probka {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--obramowanie);
+    border-radius: 50%;
+}
+
+.motyw-nazwa {
+    flex: 1;
+}
+
+.motyw-ptaszek {
+    color: var(--akcent);
+    font-weight: 700;
+    visibility: hidden;
+}
+
+.motyw-opcja.wybrany .motyw-ptaszek {
+    visibility: visible;
+}
+
+
+/* ---------- Drobne dodatki wyglądu niektórych motywów ---------- */
+
+html[data-theme="ocean"] body {
+    background-image: linear-gradient(160deg, #07202B 0%, #0B3A4A 100%);
+    background-attachment: fixed;
+}
+
+html[data-theme="sunset"] body {
+    background-image: linear-gradient(160deg, #2A1428 0%, #4A1F2E 55%, #5A2A1F 100%);
+    background-attachment: fixed;
+}
+
+html[data-theme="neon"] body {
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 19, 123, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(91, 91, 214, 0.25), transparent 45%);
+    background-attachment: fixed;
+}
+
+html[data-theme="neon"] h1 {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--akcent) 75%, transparent);
+}
+
+html[data-theme="sakura"] body {
+    background-image: linear-gradient(160deg, #FFF5F7 0%, #FFE6EE 100%);
+    background-attachment: fixed;
+}
+
+html[data-theme="retro"] body {
+    font-family: "Courier New", Consolas, monospace;
+}
+
+html[data-theme="retro"] h1 {
+    text-shadow: 0 0 10px rgba(80, 255, 120, 0.55);
+}
+
+
+/* ==========================================================
+   Motyw "femboy" (easter egg: wpisz "femboy" na dowolnej stronie)
+   ========================================================== */
+
+[data-theme="femboy"] {
+    color-scheme: light;
+    --tlo-strony:          #FFF0F7;
+    --tlo-glowne:          #FFE3F1;
+    --karta:               #FFF9FC;
+    --tlo-pole:            #FFEAF4;
+    --tlo-hover:           #FFD3E8;
+    --tlo-wybrana:         #FFC2E0;
+    --obramowanie:         #F9B8D9;
+    --obramowanie-hover:   #F48FC0;
+    --tekst:               #5A2A4A;
+    --akcent:              #D6408F;
+    --akcent-hover:        #B92E78;
+    --link:                #C2307F;
+    --wylaczony:           #E8C5D8;
+    --poprawna-tlo:        #D8F7E8;
+    --poprawna:            #3DBE8A;
+    --zla-tlo:             #FFD6DE;
+    --zla:                 #E0475F;
+    --zloto:               #FFF0B8;
+    --srebro:              #EDE6F7;
+    --braz:                #FFDCCB;
+}
+
+html[data-theme="femboy"] body {
+    font-family: "Quicksand", "Nunito", "Segoe UI", sans-serif;
+    background-image:
+        radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.75) 3px, transparent 4px),
+        linear-gradient(135deg, #FFE3F1 0%, #EBDFFF 100%);
+    background-size: 44px 44px, auto;
+    background-attachment: fixed;
+}
+
+/* słodkie ozdoby przy tytułach */
+[data-theme="femboy"] h1::after {
+    content: " ✨";
+}
+
+[data-theme="femboy"] .tytul-quizu::after {
+    content: " 🎀";
+}
+
+[data-theme="femboy"] ::selection {
+    background: #FFB3D9;
+    color: #5A2A4A;
+}
+
+
+/* ---------- Femboy: więcej słodkości ---------- */
+
+/* zaokrąglone, różowo świecące karty */
+html[data-theme="femboy"] .pytanie,
+html[data-theme="femboy"] .linkdoquizu,
+html[data-theme="femboy"] .kontener,
+html[data-theme="femboy"] .formularz,
+html[data-theme="femboy"] .wynik-pokazany {
+    border-width: 2px;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(244, 143, 192, 0.35);
+}
+
+html[data-theme="femboy"] .pytanie:hover,
+html[data-theme="femboy"] .linkdoquizu:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    box-shadow: 0 10px 24px rgba(244, 143, 192, 0.5);
+}
+
+html[data-theme="femboy"] .odpowiedz {
+    border-radius: 18px;
+}
+
+/* przyciski jak pastylki */
+html[data-theme="femboy"] button,
+html[data-theme="femboy"] .menu-uzytkownika a,
+html[data-theme="femboy"] #status-uzytkownika,
+html[data-theme="femboy"] .przycisk-sprawdz {
+    border-radius: 999px;
+}
+
+/* przycisk muzyki obok przycisku motywu */
+.przycisk-muzyki {
+    right: 69px;
+}
+
+/* unoszące się ozdobniki i iskierki po kliknięciu (dodaje je motyw.js) */
+.slodki-unosi {
+    position: fixed;
+    bottom: -50px;
+    z-index: 900;
+    opacity: 0.85;
+    pointer-events: none;
+    user-select: none;
+    animation: slodki-unos linear forwards;
+}
+
+@keyframes slodki-unos {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.85; }
+    90%  { opacity: 0.85; }
+    100% { transform: translateY(-115vh) rotate(30deg); opacity: 0; }
+}
+
+.slodki-klik {
+    position: fixed;
+    z-index: 1001;
+    font-size: 22px;
+    pointer-events: none;
+    user-select: none;
+    animation: slodki-klik 0.9s ease-out forwards;
+}
+
+@keyframes slodki-klik {
+    from { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+    to   { transform: translate(-50%, -190%) scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slodki-unosi,
+    .slodki-klik {
+        display: none;
+    }
+}
+
+
+
+/* ==========================================================
+   Quiz z nagraniami (touhoumuzyka): karty pytań z odtwarzaczem.
+   Stylowane są wszystkie pytania z .audio-pytania (:has),
+   kolory ze zmiennych, więc działa w jasnym, ciemnym i femboy.
+   ========================================================== */
+
+/* ---------- Karta pytania z muzyką ---------- */
+
+html .pytanie:has(.audio-pytania) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 26px 26px;
+    border-left: 6px solid var(--akcent);
+    background:
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--akcent) 12%, var(--karta)) 0%,
+            var(--karta) 65%
+        );
+}
+
+/* duża, ledwo widoczna nutka w rogu karty */
+.pytanie:has(.audio-pytania)::after {
+    content: "♪";
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--akcent);
+    opacity: 0.08;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* karta nie podskakuje, gdy ktoś steruje odtwarzaczem */
+html .pytanie:has(.audio-pytania):hover {
+    transform: none;
+}
+
+
+/* ---------- Treść pytania (nad odtwarzaczem) ---------- */
+
+.pytanie:has(.audio-pytania) .tresc-pytania {
+    order: 0;
+    margin: 0 0 16px;
+    padding-right: 50px;
+    font-size: 19px;
+}
+
+.pytanie:has(.audio-pytania) .tresc-pytania::before {
+    content: "🎵";
+    margin-right: 8px;
+}
+
+
+/* ---------- Odtwarzacz ---------- */
+
+/* Ramka jest okrągła, ale natywny pasek sterowania ma kwadratowe rogi,
+   więc wystawał poza nią. overflow: hidden przycina zawartość odtwarzacza
+   do kształtu pastylki (Firefox, Chrome, Safari). position: relative
+   zapewnia, że przycinanie obejmuje cały pasek. */
+.audio-pytania {
+    order: 1;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin: 0 0 18px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid color-mix(in srgb, var(--akcent) 45%, var(--obramowanie));
+    border-radius: 999px;
+    background: var(--tlo-wybrana);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--akcent) 22%, transparent);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.audio-pytania:hover {
+    border-color: var(--akcent);
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--akcent) 35%, transparent);
+}
+
+.audio-pytania:focus-visible {
+    border-color: var(--akcent);
+    outline: 3px solid var(--akcent);
+    outline-offset: 3px;
+}
+
+/* Chrome, Edge, Safari: przezroczysty panel, żeby pod spodem było widać
+   tło pastylki, a nie kwadratowy prostokąt (Firefox tego nie obsługuje) */
+.audio-pytania::-webkit-media-controls-enclosure {
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.audio-pytania::-webkit-media-controls-panel {
+    background-color: transparent;
+}
+
+.audio-pytania::-webkit-media-controls-current-time-display,
+.audio-pytania::-webkit-media-controls-time-remaining-display {
+    color: var(--tekst);
+}
+
+
+/* ---------- Odpowiedzi w siatce 2x2 ---------- */
+
+.pytanie:has(.audio-pytania) .odpowiedzi {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pytanie:has(.audio-pytania) .odpowiedz {
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 16px;
+}
+
+.pytanie:has(.audio-pytania) .odpowiedz:hover {
+    transform: translateY(-2px);
+}
+
+.pytanie:has(.audio-pytania) .odpowiedz.wybrana {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--akcent) 28%, transparent);
+}
+
+/* po sprawdzeniu quizu: kolorowa poświata i brak podskakiwania */
+.pytanie:has(.audio-pytania) .odpowiedz.poprawna {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--poprawna) 30%, transparent);
+}
+
+.pytanie:has(.audio-pytania) .odpowiedz.zla {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--zla) 25%, transparent);
+}
+
+.pytanie:has(.audio-pytania) .odpowiedz.poprawna:hover,
+.pytanie:has(.audio-pytania) .odpowiedz.zla:hover {
+    transform: none;
+}
+
+
+/* ==========================================================
+   Motyw femboy: więcej różu i słodkości
+   ========================================================== */
+
+html[data-theme="femboy"] .pytanie:has(.audio-pytania) {
+    border-left-width: 6px;
+    border-radius: 22px;
+}
+
+html[data-theme="femboy"] .pytanie:has(.audio-pytania):hover {
+    transform: none;
+}
+
+html[data-theme="femboy"] .pytanie:has(.audio-pytania)::after {
+    content: "♡";
+    opacity: 0.12;
+}
+
+html[data-theme="femboy"] .pytanie:has(.audio-pytania) .tresc-pytania::before {
+    content: "🎀";
+}
+
+html[data-theme="femboy"] .audio-pytania {
+    box-shadow: 0 4px 14px rgba(244, 143, 192, 0.45);
+}
+
+html[data-theme="femboy"] .audio-pytania:hover {
+    box-shadow: 0 6px 18px rgba(244, 143, 192, 0.65);
+}
+
+html[data-theme="femboy"] .pytanie:has(.audio-pytania) .odpowiedz {
+    border-radius: 999px;
+    padding-left: 20px;
+}
+
+
+/* ---------- Telefony ---------- */
+
+@media (max-width: 600px) {
+    html .pytanie:has(.audio-pytania) {
+        padding: 18px 16px 20px;
+    }
+
+    .pytanie:has(.audio-pytania)::after {
+        font-size: 52px;
+        right: 12px;
+    }
+
+    .pytanie:has(.audio-pytania) .tresc-pytania {
+        padding-right: 30px;
+        font-size: 17px;
+    }
+
+    .pytanie:has(.audio-pytania) .odpowiedzi {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audio-pytania,
+    .pytanie:has(.audio-pytania) .odpowiedz {
+        transition: none;
+    }
+
+    .pytanie:has(.audio-pytania) .odpowiedz:hover {
+        transform: none;
+    }
+}
